@@ -1,0 +1,51 @@
+{
+  "name": "sic-agentkit",
+  "version": "0.1.0",
+  "description": "Coinbase AgentKit action provider for SIC: USDC task escrow for AI agents on Base.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run build --silent && node dist/demo.js",
+    "demo:execute": "node scripts/run-local-demo.mjs",
+    "test": "npm run build --silent && node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "coinbase-agentkit",
+    "agentkit",
+    "sic",
+    "escrow",
+    "usdc",
+    "base",
+    "ai-agents",
+    "action-provider"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@coinbase/agentkit": "^0.10.4",
+    "sic-escrow-mcp": "^0.1.1",
+    "viem": "2.38.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

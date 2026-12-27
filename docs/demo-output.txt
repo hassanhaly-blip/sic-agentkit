@@ -1,0 +1,57 @@
+﻿Foundry: forge Version: 1.11.0; anvil Version: 1.11.0
+Building TypeScript sources with tsc ...
+Using existing SIC escrow source at <sic-escrow checkout>
+Starting local Anvil on http://127.0.0.1:55539 (chain id 31337) ...
+Anvil is up. Deploying MockUSDC and SICEscrow via script/DeployLocal.s.sol ...
+  MockUSDC  0x5FbDB2315678afecb367f032d93F642f64180aa3
+  SICEscrow 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+ 
+SIC x Coinbase AgentKit demo - EXECUTE (local Anvil)
+====================================================
+AgentKit exposed 9 SIC actions to both agents (tools are named SicActionProvider_<action>).
+1. Read SIC config and quote the task
+  chain            31337 (local Anvil)
+  escrow           0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  USDC             0x5FbDB2315678afecb367f032d93F642f64180aa3 (USDC, 6 decimals)
+  fee              50 bps (0.5%)
+  fee recipient    0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  poster agent     0x90F79bf6EB2c4f870365E785982E1f101E93b906
+  worker agent     0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+  audit status     AI-reviewed only; not independently audited
+  quote            5.000000 USDC -> fee 0.025000 USDC, worker net 4.975000 USDC
+  balances before  poster 10000.000000, worker 0.000000, fee recipient 0.000000, escrow 0.000000 USDC
+2. Safety default: writes stay dry-run unless explicitly enabled (sic_post_task preview)
+  preview          call=postTask, dryRun=true, writesEnabled=false, txHash=none
+  PASS provider needs no key for dry-run; a supplied key alone does not enable writes
+  PASS SIC_AGENTKIT_ALLOW_WRITES=true is required before the real post below
+3. Poster agent posts an OPEN task (sic_post_task)
+  task             #1
+  tx               0xe0513e1a077ad64310be65512162b39082af0e6347ae633d0695b1d95c087eaf
+  status           Open (expected Open)
+  spec hash        0x8be9b255e942e001905cf8a118c79f78050a09de2fa6cd092633612b822c5923
+4. Poster and worker read the task through AgentKit (sic_read_task)
+  poster sees      #1 Open, amount 5.000000 USDC, worker 0x0000000000000000000000000000000000000000
+  worker sees      #1 Open
+5. Worker agent claims the task (sic_claim_task)
+  tx               0x0fe3cce10ef24cf0e6094c92b7cfbe3cdfcdab7c12d7165e8788383edd9c1652
+  status           Open -> Assigned
+6. Worker agent submits the result (sic_submit_result)
+  result hash      0x9064825946afa09c4f91350b266cb6d33efe74cc5b1894b2d6f792c497a02d09
+  tx               0xfa466d7f4b5b87fc52c776b7684ed8a32393928d2480b3a7b307796770b3cd42
+  status           Assigned -> Submitted
+  note             only the result hash is stored on-chain; the text stays off-chain.
+7. Poster agent accepts the result (sic_accept_task)
+  tx               0x6cca18859c119190c9f7dea9a5a999b455937b79bf169a92fc481e304faaa0e7
+  status           Submitted -> Accepted
+8. Verify final state and exact USDC deltas
+  final task       #1 Accepted (worker 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65)
+  list tasks       1 task(s); #1 is Accepted
+  poster           9995.000000 USDC (delta -5.000000)
+  worker           4.975000 USDC (delta +4.975000)
+  fee recipient    0.025000 USDC (delta +0.025000)
+  escrow           0.000000 USDC (unchanged)
+  PASS poster balance decreased by the exact task amount
+  PASS worker balance increased by workerNet (amount - fee)
+  PASS fee recipient balance increased by the exact fee
+  PASS escrow holds zero USDC after acceptance
+AgentKit x SIC demo passed.
