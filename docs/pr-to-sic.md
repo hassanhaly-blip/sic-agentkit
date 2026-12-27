@@ -1,5 +1,6 @@
 # PR to siccfo/sic-escrow (docs-only, references bounty #111)
 
+- **Opened PR:** https://github.com/siccfo/sic-escrow/pull/161
 - **Fork:** `hassanhaly-blip/sic-escrow` (fork of `siccfo/sic-escrow`)
 - **Base branch:** `main`
 - **Head branch:** `docs/agentkit-integration-111`

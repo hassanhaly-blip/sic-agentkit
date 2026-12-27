@@ -1,6 +1,6 @@
 # Proposal for SIC Escrow Bounty P1 — Coinbase AgentKit integration
 
-Ready to post as a comment on [siccfo/sic-escrow#111](https://github.com/siccfo/sic-escrow/issues/111) once the integration repository is public. Post it from the same GitHub account that owns `hassanhaly-blip/sic-agentkit`.
+Posted on [siccfo/sic-escrow#111](https://github.com/siccfo/sic-escrow/issues/111) from [@hassanhaly-blip](https://github.com/hassanhaly-blip), the owner of the integration repository.
 
 ---
 
@@ -9,6 +9,8 @@ Ready to post as a comment on [siccfo/sic-escrow#111](https://github.com/siccfo/
 I'd like to take **Bounty P1 (25 USDC): Public integration of `sic-escrow-mcp` with a popular agent framework**, using **Coinbase AgentKit**.
 
 **Working implementation (public, MIT):** https://github.com/hassanhaly-blip/sic-agentkit
+
+**Docs-only PR to this repo (already open):** https://github.com/siccfo/sic-escrow/pull/161
 
 ### What is already in the repo
 
@@ -21,13 +23,13 @@ I'd like to take **Bounty P1 (25 USDC): Public integration of `sic-escrow-mcp` w
 
 ### What I will deliver during the assignment window
 
-1. Open the short, docs-only PR to `siccfo/sic-escrow` adding this integration to the README Start-here table and a new "Integrations" section, referencing #111 and linking the public repo (no contract changes, no deployment).
+1. Keep the short, docs-only README PR (#161) up to date: it adds this integration to the Start-here table and a new "Integrations" section, references #111, and links the public repo (no contract changes, no deployment).
 2. Address all review feedback from the SIC team, including any requested AgentKit/LangChain tool-use example or README clarification, and re-run the local demo and tests after each change.
 3. Submit the final delivery through `sic_submit` / `npx -y sic-escrow-mcp` with the exact final write-up and links, then keep the repo public and the demo reproducible.
 
 ### Rough timeline (after selection)
 
-- **Day 1:** open the SIC README PR and post the link here; confirm the repo is public and the demo runs from a clean clone.
+- **Day 1:** confirm the repo is public and the demo runs from a clean clone; keep PR #161 and this thread updated.
 - **Days 2–4:** incorporate review feedback, polish docs and tests, record the final demo output.
 - **Day 5:** deliver the final write-up via `sic_submit` / CLI. If more time is useful I'll keep iterating within the 14-day window.
 
